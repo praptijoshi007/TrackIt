@@ -1,0 +1,32 @@
+.login-container {
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  border: 2px solid #444;
+  border-radius: 8px;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+.login-container input {
+  display: block;
+  margin: 10px auto;
+  padding: 8px;
+  width: 90%;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.login-container button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: #0056b3;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackIt | AI Predictions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="predictions-page">
+    <div class="predictions-card">
+        <h1>🔮 Next Month Forecast</h1>
+        <p class="prediction-intro">Based on your past spending patterns, here's what to expect next month:</p>
+        
+        {% if chart_data and chart_data|length > 0 %}
+        <div class="prediction-summary">
+            {% for item in chart_data %}
+            <div class="month-card">
+                <h3>{{ item.date }}</h3>
+                <p class="predicted-amount">₹{{ "%.2f"|format(item.amount) }}</p>
+                <p class="prediction-range">Range: ₹{{ "%.2f"|format(item.lower) }} - ₹{{ "%.2f"|format(item.upper) }}</p>
+                <p class="prediction-note">Your predicted monthly total</p>
+            </div>
+            {% endfor %}
+        </div>
+        <canvas id="predictionChart"></canvas>
+        {% else %}
+        <div class="no-predictions">
+            <p>📊 No predictions available yet.</p>
+            <p>Add some transactions and run predictions from the dashboard to see your financial forecast!</p>
+        </div>
+        {% endif %}
+    </div>
+    <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+
+    <script type="application/json" id="chart-data-json">{{ chart_data | tojson | safe }}</script>
+    <script>
+        const chartDataJson = document.getElementById("chart-data-json").textContent;
+        const chartData = JSON.parse(chartDataJson);
+        const labels = chartData.map(point => point.date);
+        const predicted = chartData.map(point => point.amount);
+        const lowers = chartData.map(point => point.lower);
+        const uppers = chartData.map(point => point.upper);
+    </script>
+
+    <script>
+        if (labels.length > 0 && predicted.length > 0) {
+            const ctx = document.getElementById("predictionChart").getContext("2d");
+            new Chart(ctx, {
+                type: "bar",
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: "Predicted Amount",
+                            data: predicted,
+                            backgroundColor: "rgba(139, 92, 246, 0.8)",
+                            borderColor: "#8b5cf6",
+                            borderWidth: 3,
+                            borderRadius: 12,
+                            borderSkipped: false,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2.5,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: "Next Month Financial Forecast",
+                            color: "#FFFFFF",
+                            font: { size: 20, weight: "bold" },
+                            padding: { bottom: 20 }
+                        },
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: "rgba(15, 23, 42, 0.95)",
+                            titleColor: "#FFFFFF",
+                            bodyColor: "#FFFFFF",
+                            borderColor: "#8b5cf6",
+                            borderWidth: 2,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    const idx = context.dataIndex;
+                                    return [
+                                        `Predicted: ₹${predicted[idx].toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`,
+                                        `Range: ₹${lowers[idx].toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})} - ₹${uppers[idx].toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { 
+                                color: "#FFFFFF", 
+                                font: { size: 14, weight: "bold" } 
+                            },
+                            grid: { 
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: "Month",
+                                color: "#FFFFFF",
+                                font: { size: 16, weight: "bold" },
+                                padding: { top: 10 }
+                            }
+                        },
+                        y: {
+                            ticks: { 
+                                color: "#FFFFFF", 
+                                font: { size: 12, weight: "bold" },
+                                callback: function(value) {
+                                    return "₹" + value.toLocaleString('en-IN');
+                                }
+                            },
+                            grid: { 
+                                color: "rgba(99, 102, 241, 0.2)",
+                                lineWidth: 1.5
+                            },
+                            title: {
+                                display: true,
+                                text: "Amount (₹)",
+                                color: "#FFFFFF",
+                                font: { size: 16, weight: "bold" },
+                                padding: { bottom: 10 }
+                            },
+                            beginAtZero: true
+                        }
+                    },
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+      // Load saved theme
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("selectedTheme") || "neon";
+        document.body.classList.add(`theme-${savedTheme}`);
+      });
+    </script>
+</body>
+</html>

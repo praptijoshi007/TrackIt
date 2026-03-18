@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TrackIt | Neon Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <main class="dashboard-wrapper">
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <header class="dashboard-header">
+      <div>
+        <h1>✨ Your Financial Command Center</h1>
+        <p class="planning-summary">
+          Hey there! 👋 Let's turn your money moves into smart decisions. Track where every rupee goes, peek into your financial future, and let our AI buddy help you hit those savings goals like a pro.
+        </p>
+      </div>
+      <div class="nav-buttons">
+        <div class="theme-toggle-container">
+          <button onclick="toggleThemeMenu()" class="btn btn-theme" title="Change Theme">🎨 Theme</button>
+          <div id="themeMenu" class="theme-menu" style="display: none;">
+            <button onclick="changeTheme('neon')" class="theme-option">🌌 Neon (Current)</button>
+            <button onclick="changeTheme('cottage')" class="theme-option">🏡 Cottage Core</button>
+            <button onclick="changeTheme('pink')" class="theme-option">🌸 Pink Pastel</button>
+            <button onclick="changeTheme('dark')" class="theme-option">🌙 Dark Mode</button>
+          </div>
+        </div>
+        <a href="/transactions" class="btn btn-secondary">Transactions</a>
+        <button onclick="runPredictions(event)" class="btn">Generate Predictions</button>
+        <button onclick="refreshDashboard()" class="btn btn-ghost">Refresh</button>
+        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+      </div>
+    </header>
+
+    <section class="summary">
+      <div class="summary-card">
+        <h2>💰 Total Income</h2>
+        <p id="totalIncome">₹0</p>
+      </div>
+      <div class="summary-card">
+        <h2>💸 Total Expenses</h2>
+        <p id="totalExpenses">₹0</p>
+      </div>
+      <div class="summary-card" id="balanceCard">
+        <h2>🎯 Balance</h2>
+        <p id="balance">₹0</p>
+      </div>
+    </section>
+
+    <section class="chart-grid-spaced">
+      <div class="chart-card-large" id="categoryChartBox">
+        <h3>📊 Where Your Money Goes</h3>
+        <p class="chart-subtitle">See which categories are eating up your budget</p>
+        <div class="loading">Crunching numbers...</div>
+        <img id="categoryChart" src="" alt="Category Chart" style="display: none;">
+      </div>
+      <div class="chart-card-large" id="trendChartBox">
+        <h3>📈 Daily Cash Flow</h3>
+        <p class="chart-subtitle">Track your income and expenses day by day</p>
+        <div class="loading">Plotting your financial journey...</div>
+        <img id="trendChart" src="" alt="Trend Chart" style="display: none;">
+      </div>
+      <div class="chart-card-large" id="monthlyChartBox">
+        <h3>📅 Monthly Overview</h3>
+        <p class="chart-subtitle">Compare your monthly income vs expenses</p>
+        <div class="loading">Analyzing monthly patterns...</div>
+        <img id="monthlyChart" src="" alt="Monthly Chart" style="display: none;">
+      </div>
+      <div class="chart-card-large" id="savingsChartBox">
+        <h3>🚀 Savings Trajectory</h3>
+        <p class="chart-subtitle">Watch your savings grow (or see where to improve)</p>
+        <div class="loading">Calculating your savings momentum...</div>
+        <img id="savingsChart" src="" alt="Savings Chart" style="display: none;">
+      </div>
+      <div class="chart-card-large" id="heatmapChartBox">
+        <h3>🔥 Expenditure Heatmap</h3>
+        <p class="chart-subtitle">Visualize your spending patterns across days and weeks</p>
+        <div class="loading">Generating heatmap visualization...</div>
+        <img id="heatmapChart" src="" alt="Heatmap Chart" style="display: none;">
+      </div>
+    </section>
+
+    <section class="reminders-section">
+      <h2>⏰ Smart Reminders</h2>
+      <p class="section-intro">Never miss a bill payment again! Set reminders and we'll nudge you when it's time.</p>
+      <form id="reminderForm" class="reminder-form">
+        <input type="text" id="reminderTitle" placeholder="What do you need to remember? (e.g., Pay credit card bill)" required>
+        <input type="datetime-local" id="reminderDueAt" required>
+        <input type="text" id="reminderNotes" placeholder="Any extra notes? (optional)">
+        <button type="submit">➕ Add Reminder</button>
+      </form>
+      <ul id="reminderList" class="reminder-list"></ul>
+    </section>
+
+    <section class="planning-section">
+      <h2>🎯 Financial Planning Assistant</h2>
+      <p id="planningSummary" class="planning-summary">
+        Got a savings goal in mind? Tell us how much you want to save each month, and we'll figure out exactly what you need to do to get there. It's like having a financial coach in your pocket!
+      </p>
+      <form id="planningForm" class="planning-form">
+        <input type="number" id="planningTarget" placeholder="How much do you want to save monthly? (₹)" min="0" step="0.01" required>
+        <button type="submit" class="btn">✨ Calculate My Plan</button>
+      </form>
+      <div id="planningResult" class="planning-result" style="display: none;"></div>
+    </section>
+
+    <section class="goal-recommender-section">
+      <h2>🤖 Your Personal AI Financial Advisor</h2>
+      <p class="planning-summary">
+        Our smart AI analyzes your spending patterns using advanced machine learning (Decision Trees, KNN, and Clustering) to give you personalized goal recommendations. It's like having a financial advisor who knows your habits inside out!
+      </p>
+      <button onclick="loadGoalRecommendations()" class="btn btn-primary">🎯 Get My Personalized Recommendations</button>
+      <div id="goalRecommendations" class="goal-recommendations" style="display: none;"></div>
+    </section>
+
+    <section class="chatbot-section">
+      <h2>💬 AI Financial Chatbot</h2>
+      <p class="section-intro">Ask me anything about your finances! Try: "Can I buy an iPhone?" or "Where is my money going?"</p>
+      <div class="chatbot-container">
+        <div class="chatbot-messages" id="chatbotMessages">
+          <div class="chat-message bot-message">
+            <div class="message-avatar">🤖</div>
+            <div class="message-content">
+              <p>👋 Hi! I'm your AI financial advisor. Ask me anything about your finances!</p>
+              <p class="message-suggestions">
+                <span class="suggestion-chip" onclick="sendSuggestion('Can I buy an iPhone?')">Can I buy an iPhone?</span>
+                <span class="suggestion-chip" onclick="sendSuggestion('What is my balance?')">What is my balance?</span>
+                <span class="suggestion-chip" onclick="sendSuggestion('Where is my money going?')">Where is my money going?</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="chatbot-input-container">
+          <input type="text" id="chatbotInput" placeholder="Ask me about your finances..." class="chatbot-input">
+          <button onclick="sendChatMessage()" class="chatbot-send-btn">📤</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 TrackIt · Built for smart money moves.
+  </footer>
+
+  <script>
+    async function logout() {
+      try {
+        await fetch("/auth/logout", { method: "POST", credentials: "include" });
+      } catch (err) {
+        console.error("Failed to call logout endpoint:", err);
+      }
+      localStorage.removeItem("user_id");
+      alert("Logged out successfully!");
+      window.location.href = "/login-page";
+    }
+
+    function refreshDashboard() {
+      location.reload();
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
+

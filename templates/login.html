@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TrackIt | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="tagline">Log in to sync your dashboards, predictions, and reminders.</p>
+
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <p class="switch-auth">
+      Don’t have an account? <a href="{{ url_for('register_page') }}">Create one</a>
+    </p>
+  </div>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+  <script>
+    // Load saved theme
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("selectedTheme") || "neon";
+      document.body.classList.add(`theme-${savedTheme}`);
+    });
+  </script>
+</body>
+</html>
+

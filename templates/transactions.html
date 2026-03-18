@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackIt | Transactions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script src="{{ url_for('static', filename='js/transactions.js') }}" defer></script>
+</head>
+<body>
+  <main class="dashboard-section">
+    <div class="dashboard-wrapper">
+      <header class="dashboard-header">
+        <h1>Transactions Command Center</h1>
+        <p class="planning-summary">
+          Streamline entries, import batches, and keep your ledger aligned with TrackIt’s neon workflow.
+        </p>
+      </header>
+
+      <div class="form-container">
+        <h2>Record a Transaction</h2>
+        <form id="transactionForm" class="form-card">
+          <input type="number" id="amount" placeholder="Amount" required />
+          <input type="text" id="category" placeholder="Category (e.g., Food)" required />
+          <select id="type" required>
+            <option value="">Select Type</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button type="submit" class="btn">Add Transaction</button>
+        </form>
+      </div>
+
+      <div class="form-container">
+        <h2>Upload your CSV</h2>
+        <p><strong>Format:</strong> amount, category, transaction_type, timestamp (YYYY-MM-DD)</p>
+        <form id="uploadForm" class="form-card" enctype="multipart/form-data">
+          <input type="file" id="fileUpload" name="file" accept=".csv" required />
+          <button type="submit" class="btn btn-secondary">Upload CSV</button>
+        </form>
+      </div>
+
+      <div class="transactions-container">
+        <h2>Your Ledger</h2>
+        <ul id="transactionList" class="transactions-list"></ul>
+      </div>
+    </div>
+  </main>
+  <script>
+    // Load saved theme
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("selectedTheme") || "neon";
+      document.body.classList.add(`theme-${savedTheme}`);
+    });
+  </script>
+</body>
+</html>

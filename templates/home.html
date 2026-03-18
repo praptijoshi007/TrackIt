@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackIt — Intelligent Wealth On Autopilot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <main>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-icon">💰</div>
+        <p class="tagline">The AI co-pilot for your money life</p>
+        <h1 class="logo">TrackIt</h1>
+        <p class="tagline">
+          Orchestrate spending, forecasting, and financial wellness from a single luminous command center.
+        </p>
+        <div class="hero-buttons">
+          <a href="{{ url_for('register_page') }}" class="btn">Create account</a>
+          <a href="{{ url_for('login_page') }}" class="btn btn-secondary">Sign in</a>
+        </div>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature-card">
+          <h3>Live Portfolio Pulse</h3>
+          <p>Unify cash flow, wallets, and cards with real-time telemetry and micro-insights.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Neon Smart Forecasts</h3>
+          <p>Prophet-powered predictions highlight future balances, seasonality, and risk zones.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Autonomous Nudges</h3>
+          <p>Reminders, savings plans, and spending alerts keep every goal on track without the grind.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <h2>Designed for bold finance operators</h2>
+      <div class="feature-grid">
+        <div class="feature-tile">
+          <h3>Adaptive Expense Radar</h3>
+          <p>Categories glow with intensity based on burn rate, variance, and upcoming commitments.</p>
+        </div>
+        <div class="feature-tile">
+          <h3>Goal Engineering</h3>
+          <p>Feed a savings target and TrackIt returns a percentage-based action stack to close the gap.</p>
+        </div>
+        <div class="feature-tile">
+          <h3>Enterprise-Grade Privacy</h3>
+          <p>Encrypted storage, secure sessions, and data isolation—from personal prototypes to scale.</p>
+        </div>
+        <div class="feature-tile">
+          <h3>AI-Driven Workflows</h3>
+          <p>From reminders to import-ready data streams, TrackIt reduces financial busywork.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © {{ 2025 }} TrackIt · Crafted for next-gen wealth by Prapti
+  </footer>
+  
+  <script>
+    // Load saved theme
+    document.addEventListener("DOMContentLoaded", () => {
+      const savedTheme = localStorage.getItem("selectedTheme") || "neon";
+      document.body.classList.add(`theme-${savedTheme}`);
+    });
+  </script>
+</body>
+</html>
+
+
